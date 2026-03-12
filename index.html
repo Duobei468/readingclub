@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>读书会 - 共享阅读的美好时光</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        /* Muji 风格的基础样式 */
+        :root {
+            --primary-color: #f7f7f7;
+            --secondary-color: #e6e6e6;
+            --text-color: #333333;
+            --accent-color: #d4b896;
+            --light-accent: #f0e6d2;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --cherry-pink: #ffb7c5;
+        }
+
+        /* 樱花飘落动画 */
+        .cherry-blossom {
+            position: fixed;
+            top: -10%;
+            z-index: 9999;
+            animation: fall linear forwards;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10%) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+<div id="activity-stream-of-life" class="activity-section">
+    <h3>《流俗地》读书分享会</h3>
+    <div class="activity-photos">
+        <div class="photo-item">
+            <img src="images/流俗地活动1.jpg" alt="流俗地活动照片1">
+        </div>
+        <div class="photo-item">
+            <img src="images/流俗地活动2.jpg" alt="流俗地活动照片2">
+        </div>
+        <div class="photo-item">
+            <img src="images/流俗地活动3.jpg" alt="流俗地活动照片3">
+        </div>
+        <!-- 可以添加更多照片 -->
+        <div class="photo-item">
+            <img src="images/流俗地活动4.jpg" alt="流俗地活动照片4">
+        </div>
+    </div>
+</div>            max-width: 1000px;
+            margin: 0 auto 0 220px;
+            padding: 0 20px;
+        }
+
+        nav {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 200px;
+            z-index: 100;
+            padding: 30px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        header {
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .title-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 3rem;
+            font-weight: normal;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .english-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            font-weight: normal;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .nav-logo {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.5rem;
+            font-weight: normal;
+            color: var(--text-color);
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            margin: 60px 0;
+            padding: 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            color: var(--text-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .vision-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .vision-text {
+            flex: 1;
+        }
+
+        .vision-image {
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .vision-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .member-card {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light-accent);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .member-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            overflow: hidden;
+        }
+
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .member-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .books-list {
+            margin-top: 30px;
+        }
+
+        .book-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background-color: var(--light-accent);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .book-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .book-cover {
+    width: 100px;
+    height: 150px;
+    background-color: var(--accent-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-info {
+    /* 原有样式 */
+}
+
+        .book-info {
+            flex: 1;
+        }
+
+        .book-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .book-author {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .book-description {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .book-activity {
+            margin-top: 10px;
+        }
+
+        .activity-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .activity-link:hover {
+            color: #c0a580;
+            text-decoration: underline;
+        }
+
+        .activity-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: var(--light-accent);
+            border-radius: 8px;
+        }
+
+        .activity-section h3 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .activity-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .calendar-content {
+            margin-top: 30px;
+        }
+
+        .calendar-item {
+            padding: 20px;
+            background-color: var(--light-accent);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .calendar-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .calendar-date {
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .calendar-title {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .calendar-info {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .discussion-content {
+            margin-top: 30px;
+        }
+
+        .discussion-item {
+            padding: 20px;
+            background-color: var(--light-accent);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .discussion-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .discussion-book {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--accent-color);
+        }
+
+        .discussion-author {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .discussion-text {
+            line-height: 1.5;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .form-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-button:hover {
+            background-color: #c0a580;
+        }
+
+        .hidden-activity {
+            display: none;
+        }
+
+        .more-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 30px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .more-button:hover {
+            background-color: #c0a580;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            nav {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 15px 0;
+            }
+
+            .nav-container {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0 20px;
+                gap: 20px;
+            }
+
+            .nav-logo {
+                font-size: 1.2rem;
+                margin-bottom: 0;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.8rem;
+            }
+
+            .container {
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .vision-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .vision-image {
+                max-width: 100%;
+            }
+
+            .section {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .contact-form {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">读书会</a>
+            <div class="nav-links">
+                <a href="#vision">愿景</a>
+                <a href="#members">成员</a>
+                <a href="#books">过往书目</a>
+                <a href="#activities">过往活动</a>
+                <a href="#calendar">活动日历</a>
+                <a href="#contact">联系我们</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="title-content">
+                    <h1>读书会</h1>
+                    <p class="english-title">Reading Club</p>
+                    <p class="subtitle">共享阅读的美好时光</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="section" id="vision">
+            <h2>我们的愿景</h2>
+            <div class="vision-content">
+                <div class="vision-text">
+                    <p>我们成立读书会的初衷，是为了创造一个安静、温馨的空间，让热爱阅读的朋友们能够聚在一起，分享阅读的喜悦，交流彼此的想法和感悟。</p>
+                    <p>在这个快节奏的时代，我们希望通过阅读慢下来，沉淀心灵，拓展视野。我们相信，每一本书都是一次心灵的旅行，每一次分享都是一次思想的碰撞。</p>
+                    <p>我们的愿景是建立一个充满温暖和智慧的社区，让阅读成为一种生活方式，让知识在分享中传递，让友谊在交流中加深。</p>
+                </div>
+                <div class="vision-image">
+                    <img src="images/愿景照片.jpg" alt="读书会愿景">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="members">
+            <h2>我们的成员</h2>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="images/becky.jpg" alt="Becky">
+                    </div>
+                    <div class="member-name">Becky</div>
+                    <div class="member-role">联合创始人</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="images/anna.jpg" alt="Anna">
+                    </div>
+                    <div class="member-name">Anna</div>
+                    <div class="member-role">联合创始人</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="images/闪闪.jpg" alt="闪闪">
+                    </div>
+                    <div class="member-name">闪闪</div>
+                    <div class="member-role">文学爱好者 资深文青</div>
+                </div>
+                <div class="member-card">
+                    <div class="member-avatar">
+                        <img src="images/大一.jpg" alt="大一">
+                    </div>
+                    <div class="member-name">大一</div>
+                    <div class="member-role">文学爱好者 法律从业者</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="books">
+            <h2>过往书目</h2>
+            <div class="books-list">
+                <div class="book-item">
+                    <div class="book-cover">
+                        <img src="images/走出中东.jpg" alt="走出中东">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">走出中东</div>
+                        <div class="book-author">周轶君</div>
+                        <div class="book-description">《走出中东》是资深战地记者周轶君走访中东多国的纪实作品。她以亲历者视角，跳出标签化的刻板印象，记录当地政治变革、社会动荡与普通人的真实生活，既呈现中东的复杂困境，也探讨全球化时代个体在权力、宗教与时代浪潮中的命运，用理性与温度还原一个真实可感的中东。</div>
+                        <div class="book-activity">
+                            <a href="#activity-out-of-middle-east" class="activity-link">查看活动照片</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-cover">
+                        <img src="images/猫鱼.jpg" alt="猫鱼">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">猫鱼</div>
+                        <div class="book-author">陈冲</div>
+                        <div class="book-description">《猫鱼》是陈冲的自传性非虚构作品，以 “猫鱼” 为意象，回望家族四代往事、个人成长与影坛经历，细腻书写记忆、亲情与时代，真挚动人。</div>
+                        <div class="book-activity">
+                            <a href="#activity-cat-fish" class="activity-link">查看活动照片</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="book-cover">
+                        <img src="images/流俗地.jpg" alt="流俗地">
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">流俗地</div>
+                        <div class="book-author">黎紫书</div>
+                        <div class="book-description">《流俗地》以马来西亚锡都 “楼上楼” 组屋为舞台，聚焦盲女银霞与市井众生的半生浮沉。小说以平实笔触写尽南洋华人的烟火日常、命运悲欢与生命韧性，在琐碎俗常里藏着时代印记与人性微光，是马华文学的现实主义佳作。</div>
+                        <div class="book-activity">
+                            <a href="#activity-stream-of-life" class="activity-link">查看活动照片</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="calendar">
+            <h2>活动日历</h2>
+            <div class="calendar-content">
+                <div class="calendar-item">
+                    <div class="calendar-date">2026-04-17</div>
+                    <div class="calendar-title">新书推荐会</div>
+                    <div class="calendar-info">时间：14:00-16:00 | 地点：Solace Coffee沐光咖啡</div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <section class="section" id="activities">
+            <h2>过往活动</h2>
+            
+            <div id="activity-out-of-middle-east" class="activity-section">
+                <h3>《走出中东》读书分享会</h3>
+                <div class="activity-photos">
+                    <div class="photo-item">
+                        <img src="images/走出中东活动照片1.jpg" alt="走出中东活动照片1">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/走出中东活动照片2.jpg" alt="走出中东活动照片2">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/走出中东活动照片3.jpg" alt="走出中东活动照片3">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="activity-cat-fish" class="activity-section hidden-activity">
+                <h3>《猫鱼》读书分享会</h3>
+                <div class="activity-photos">
+                    <div class="photo-item">
+                        <img src="images/猫鱼活动照片1.jpg" alt="猫鱼活动照片1">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/猫鱼活动照片2.jpg" alt="猫鱼活动照片2">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/猫鱼活动照片3.jpg" alt="猫鱼活动照片3">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/猫鱼活动照片4.jpg" alt="猫鱼活动照片4">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="activity-stream-of-life" class="activity-section hidden-activity">
+                <h3>《流俗地》读书分享会</h3>
+                <div class="activity-photos">
+                    <div class="photo-item">
+                        <img src="images/流俗地活动1.jpg" alt="流俗地活动照片1">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/流俗地活动照片2.jpg" alt="流俗地活动照片2">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/流俗地活动照片3.jpg" alt="流俗地活动照片3">
+                    </div>
+                    <div class="photo-item">
+                        <img src="images/流俗地活动照片4.jpg" alt="流俗地活动照片4">
+                    </div>
+                </div>
+            </div>
+            
+            <button id="more-activities" class="more-button">查看更多活动</button>
+        </section>
+
+        <section class="section" id="contact">
+            <h2>联系我们</h2>
+            <div class="contact-content">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">邮箱</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">留言</label>
+                        <textarea id="message" name="message" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="form-button">提交</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 读书会. 共享阅读的美好时光</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 更多活动按钮功能
+            const moreButton = document.getElementById('more-activities');
+            const hiddenActivities = document.querySelectorAll('.hidden-activity');
+            
+            moreButton.addEventListener('click', function() {
+                hiddenActivities.forEach(activity => {
+                    if (activity.style.display === 'none' || activity.style.display === '') {
+                        activity.style.display = 'block';
+                        moreButton.textContent = '收起活动';
+                    } else {
+                        activity.style.display = 'none';
+                        moreButton.textContent = '查看更多活动';
+                    }
+                });
+            });
+
+            // 樱花飘落动画
+            function createCherryBlossom() {
+                const cherryBlossom = document.createElement('div');
+                cherryBlossom.className = 'cherry-blossom';
+                
+                // 随机大小
+                const size = Math.random() * 10 + 5;
+                
+                // 随机位置
+                const left = Math.random() * 100;
+                
+                // 随机颜色
+                const colors = ['#ffb7c5', '#ffc0cb', '#ffafcc', '#ffc8dd', '#fbc2eb'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                // 随机旋转
+                const rotation = Math.random() * 360;
+                
+                // 随机动画持续时间
+                const duration = Math.random() * 10 + 10;
+                
+                // 设置样式
+                cherryBlossom.style.width = size + 'px';
+                cherryBlossom.style.height = size + 'px';
+                cherryBlossom.style.left = left + '%';
+                cherryBlossom.style.backgroundColor = color;
+                cherryBlossom.style.borderRadius = '150% 0 150% 0';
+                cherryBlossom.style.transform = 'rotate(' + rotation + 'deg)';
+                cherryBlossom.style.animationDuration = duration + 's';
+                
+                // 添加到页面
+                document.body.appendChild(cherryBlossom);
+                
+                // 动画结束后移除元素
+                setTimeout(() => {
+                    cherryBlossom.remove();
+                }, duration * 1000);
+            }
+            
+            // 定期创建樱花
+            setInterval(createCherryBlossom, 500);
+        });
+    </script>
+</body>
+</html>
